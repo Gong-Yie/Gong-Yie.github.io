@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>使用NapCat+Nonebot创建一个属于自己的QQbot · 工一阵的blog</title>
+<link rel="icon" href="/img/favicon.ico">
+
+  <meta name="description" content="Welcome!">
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gy-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-post">
+  
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  
+
+  <div class="site-shell">
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="工一阵的blog 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M5 12.5L8.2 5.5L10.4 10.2L13 6.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="6.5" r="1.2" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span class="brand-name">工一阵的blog</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list">
+        
+          <li>
+            <a class="nav-link " href="/">
+              索引
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/archives/">
+              归档
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/link/">
+              友链
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/about/">
+              关于
+            </a>
+          </li>
+        
+      </ul>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切换浅色/深色模式"
+        title="切换明暗主题"
+      >
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+
+    <main class="site-main" id="main-content">
+      
+
+<div class="post-layout" id="post-layout">
+  <article class="post-article">
+    <div class="post-topbar">
+      <a class="back-link mono-meta" href="/">&larr; INDEX</a>
+      
+        <div class="post-breadcrumbs mono-meta">
+          
+            
+            <a href="/categories/GYBot%E5%88%B6%E4%BD%9C%E8%AE%A1%E5%88%92/">GYBot制作计划</a>
+          
+        </div>
+      
+    </div>
+
+    <header class="post-header">
+      <h1 class="post-title">使用NapCat+Nonebot创建一个属于自己的QQbot</h1>
+
+      <div class="post-meta-bar mono-meta">
+        <time datetime="2026-01-11T14:47:22.000Z">
+          PUBLISHED 2026-01-11
+        </time>
+        
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <time datetime="2026-08-02T06:00:31.554Z">
+            UPDATED 2026-08-02
+          </time>
+        
+        
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>1,068 WORDS</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>4 MIN READ</span>
+        
+      </div>
+
+      
+        <div class="post-tags">
+          
+            <a class="tag-chip mono-meta" href="/tags/Bot/">#Bot</a>
+          
+        </div>
+      
+    </header>
+
+    <div class="prose post-content" id="post-content">
+      <p>这篇文章使用的设备是windows 2019<br>NapCat版本为 NapCatQQ Desktop v1.7.28<br>Nonebot版本为 v2.4.4<br>如果某些选项或者参数不同，可能是以上某个版本不同导致的  </p>
+<h2 id="NapCat下载"><a href="#NapCat下载" class="headerlink" title="NapCat下载"></a>NapCat下载</h2><p>首先进入<a target="_blank" rel="noopener" href="https://github.com/NapNeko/NapCatQQ-Desktop/releases/tag/v1.7.28">https://github.com/NapNeko/NapCatQQ-Desktop/releases/tag/v1.7.28</a>下载NapCat Desktop安装包(GitHub可能需要使用梯子魔法)<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/1.webp" alt="NapCAt Desktop"><br>我们选择NapCatQQ-Desktop.exe<br>下载完成后，不要着急启动安装程序，先分别创建一个NapCat文件夹和QQ文件夹，把NapCatQQ-Desktop.exe放在NapCat文件夹里，然后双击文件<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/2.webp" alt="文件夹"><br>这边选择同意<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/3.webp" alt="安装1"><br>选择开始安装<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/4.webp" alt="安装2"><br>选择我是新手<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/5.webp" alt="安装3"><br>选择安装，接着程序会自动给我们安装QQ<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/6.webp" alt="安装4"><br>进度条走完以后，程序会让我们选择QQ安装路径，选择刚刚创建的QQ文件夹<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/7.webp" alt="安装5"><br>下载完QQ就开始安装NapCat了，我们选择安装<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/8.webp" alt="安装6"><br>下载完NapCat之后，选择下一步开始使用NapCat Desktop<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/9.webp" alt="安装7"><br>然后我们将NapCat Desktop最小化，去下载Nonebot  </p>
+<h2 id="Nonebot下载"><a href="#Nonebot下载" class="headerlink" title="Nonebot下载"></a>Nonebot下载</h2><p>Nonebot需要Python环境，这边就不过多赘述了。<br>建议下载Python3.11.X版本，会比较稳定，能兼容大部分插件，不建议去下载最新版本的Python，因为很多插件不兼容高版本的python<br>首先win+R，输入cmd，然后下载pipx库<br><code>pip install pipx</code><br>然后使用pipx安装nb-cli<br><code>pipx install nb-cli</code><br>安装完成之后，接着配置nb-cli的系统环境变量<br>打开 控制面板-&gt;系统和安全-&gt;系统<br>选择左边的高级系统设置，选择环境变量<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/10.webp" alt="下载1"><br>双击系统变量里面的Path，选择新建，输入<code>C:\Users\Administrator\.local\bin</code><br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/11.webp" alt="下载2"><br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/12.webp" alt="下载3"><br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/13.webp" alt="下载4"><br>然后点击全点确定，退出环境变量设置<br>接下来关掉原来的cmd窗口，创建一个文件夹Bot，打开Bot文件夹，在上方输入栏输入cmd并回车，打开一个新的cmd窗口(一定要打开新的cmd窗口)<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/14.webp" alt="下载5"><br>输入nb，回车，如果跟下面的图片一样，则说明环境配置正确，否则需要重新配置环境<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/15.webp" alt="下载6"><br>我们选择创建一个Nonebot项目，回车<br>然后选择bootstrap，回车<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/16.webp" alt="下载7"><br>项目名称填自己的Bot名称，然后回车<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/17.webp" alt="下载8"><br>选择OneBot v11协议(直接空格)，然后回车<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/18.webp" alt="下载9"><br>一般驱动器只需要FastAPI就可以了，有些插件可能需要其他驱动器，之后也可以加<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/19.webp" alt="下载10"><br>本地存储策略选择当前项目<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/20.webp" alt="下载11"><br>立即安装依赖和创建虚拟环境都选Y<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/21.webp" alt="下载12"><br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/22.webp" alt="下载13"><br>内置插件可以选echo，便于测试<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/23.webp" alt="下载14"><br>官方插件可以不选(之后也可以单独下载)，直接回车<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/24.webp" alt="下载15"><br>Nonebot就下载好了  </p>
+<h2 id="Nonebot配置"><a href="#Nonebot配置" class="headerlink" title="Nonebot配置"></a>Nonebot配置</h2><p>打开Bot文件夹，进入以你填的项目名称命名的文件夹，打开.env.prod文件(没有能打开这类文件软件的可以使用记事本)<br>加上一行<code>ONEBOT_ACCESS_TOKEN=XXXXXXX</code>其中XXXXXXX是你自己设置的TOKEN，用来之后与NapCat对接，然后保存并退出  </p>
+<h2 id="NapCat配置"><a href="#NapCat配置" class="headerlink" title="NapCat配置"></a>NapCat配置</h2><p>打开之前的NapCat程序，选择开始使用<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/25.webp" alt="配置1"><br>点击右下角的蓝色加号，添加Bot<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/26.webp" alt="配置2"><br>Bot名称填你的Bot的名称，QQ号填你用于Bot的QQ号，其他可以不填<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/27.webp" alt="配置3"><br>然后选择连接配置，选择WebSocket客户端，选择OK<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/28.webp" alt="配置4"><br>勾选启用，名称随便填，URL填<code>ws://127.0.0.1:8080/onebot/v11/ws</code>,Token里面填刚刚在Nonebot配置里面的ONEBOT_ACCESS_TOKEN，重连间隔最好填0，其他不用改动<br><img src="/postdata/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/29.webp" alt="配置5"><br>然后选择OK，保存配置完毕  </p>
+<h2 id="启动"><a href="#启动" class="headerlink" title="启动"></a>启动</h2><p>NapCat配置完成之后点击返回，然后点击刚刚配置好的Bot上方的启动，然后点击启动右边的查看日志，程序会自动跳出登录二维码，在手机端登录用于Bot的QQ进行扫描即可。这里NapCat启动完成，接着是Nonebot<br>接着打开Bot文件夹，进入以你填的项目名称命名的文件夹，在这个文件夹打开cmd窗口，输入<code>nb run</code>回车，过一会，Nonebot也启动完成  </p>
+<h2 id="接下来"><a href="#接下来" class="headerlink" title="接下来"></a>接下来</h2><p>到这里，QQBot已经搭建完成了，接下来可以去Nonebot的官方插件市场<a target="_blank" rel="noopener" href="https://nonebot.dev/store/plugins">https://nonebot.dev/store/plugins</a>，去下载有趣的插件，然后享受你的专属Bot</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="上下篇导航">
+      <div class="post-nav-slot">
+        
+          <a class="post-nav-card is-prev" href="/2026/01/20/%E5%B7%A5%E4%BC%8A3-0%E5%88%B6%E4%BD%9C%E8%BF%9B%E5%BA%A620260120/">
+            <span class="post-nav-dir mono-meta">&larr; PREVIOUS</span>
+            <span class="post-nav-title">工伊3.0制作进度20260120</span>
+            <span class="post-nav-date mono-meta">2026-01-20</span>
+          </a>
+        
+      </div>
+
+      <div class="post-nav-slot">
+        
+          <a class="post-nav-card is-next" href="/2026/01/11/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/">
+            <span class="post-nav-dir mono-meta">NEXT &rarr;</span>
+            <span class="post-nav-title">我的第一篇博客</span>
+            <span class="post-nav-date mono-meta">2026-01-11</span>
+          </a>
+        
+      </div>
+    </nav>
+  </article>
+
+  
+    <aside class="post-toc-aside" id="post-toc-aside" aria-label="文章目录" hidden>
+      <div class="toc-sticky">
+        <div class="toc-header">
+          <span class="toc-title mono-meta">CONTENTS</span>
+          <span class="toc-percent mono-meta" id="toc-percent">0%</span>
+        </div>
+        <nav class="toc-nav" id="toc-nav"></nav>
+      </div>
+    </aside>
+
+    <button
+      type="button"
+      class="toc-fab mono-meta"
+      id="toc-fab"
+      aria-label="打开文章目录"
+      aria-expanded="false"
+      hidden
+    >
+      <span>TOC</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 4h12M2 8h8M2 12h10"/>
+      </svg>
+    </button>
+
+    <div class="toc-drawer-backdrop" id="toc-drawer-backdrop" hidden></div>
+    <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="文章目录" hidden>
+      <div class="toc-drawer-head">
+        <span class="mono-meta">CONTENTS</span>
+        <button type="button" class="toc-drawer-close mono-meta" id="toc-drawer-close" aria-label="关闭目录">&times;</button>
+      </div>
+      <nav class="toc-nav" id="toc-drawer-nav"></nav>
+    </div>
+  
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="mono-meta">&copy; 2026 Gong-Yie</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span class="mono-meta">Built with Hexo · GYTheme</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link mono-meta" href="/archives/">ARCHIVES</a>
+      <button type="button" class="footer-link mono-meta back-to-top" id="back-to-top" aria-label="回到顶部">TOP &uarr;</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>做了个帮助菜单插件 · 工一阵的blog</title>
+<link rel="icon" href="/img/favicon.ico">
+
+  <meta name="description" content="Welcome!">
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gy-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-post">
+  
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  
+
+  <div class="site-shell">
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="工一阵的blog 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M5 12.5L8.2 5.5L10.4 10.2L13 6.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="6.5" r="1.2" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span class="brand-name">工一阵的blog</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list">
+        
+          <li>
+            <a class="nav-link " href="/">
+              索引
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/archives/">
+              归档
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/link/">
+              友链
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/about/">
+              关于
+            </a>
+          </li>
+        
+      </ul>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切换浅色/深色模式"
+        title="切换明暗主题"
+      >
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+
+    <main class="site-main" id="main-content">
+      
+
+<div class="post-layout" id="post-layout">
+  <article class="post-article">
+    <div class="post-topbar">
+      <a class="back-link mono-meta" href="/">&larr; INDEX</a>
+      
+        <div class="post-breadcrumbs mono-meta">
+          
+            
+            <a href="/categories/GYBot%E5%88%B6%E4%BD%9C%E8%AE%A1%E5%88%92/">GYBot制作计划</a>
+          
+        </div>
+      
+    </div>
+
+    <header class="post-header">
+      <h1 class="post-title">做了个帮助菜单插件</h1>
+
+      <div class="post-meta-bar mono-meta">
+        <time datetime="2026-02-17T16:29:03.000Z">
+          PUBLISHED 2026-02-18
+        </time>
+        
+        
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>1,270 WORDS</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>5 MIN READ</span>
+        
+      </div>
+
+      
+        <div class="post-tags">
+          
+            <a class="tag-chip mono-meta" href="/tags/Bot/">#Bot</a>
+          
+        </div>
+      
+    </header>
+
+    <div class="prose post-content" id="post-content">
+      <p>还是喜欢图片帮助菜单，但是astrbot上面没有满意的，于是自己做了一个</p>
+<div align="center">
+
+<p><img src="https://count.getloli.com/@astrbot_plugin_gyhelp?name=astrbot_plugin_gyhelp&theme=original-new&padding=7&offset=0&align=center&scale=1&pixelated=1&darkmode=auto" alt="astrbot_plugin_gyhelp"></p>
+<h1 id="astrbot-plugin-gyhelp"><a href="#astrbot-plugin-gyhelp" class="headerlink" title="astrbot_plugin_gyhelp"></a>astrbot_plugin_gyhelp</h1><p><a target="_blank" rel="noopener" href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL%20v3-blue.svg" alt="License: AGPL v3"></a><br><a target="_blank" rel="noopener" href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python 3.10+"></a><br><a target="_blank" rel="noopener" href="https://github.com/Soulter/AstrBot"><img src="https://img.shields.io/badge/AstrBot-4.0%2B-orange.svg" alt="AstrBot"></a><br><a target="_blank" rel="noopener" href="https://github.com/Gong-Yie"><img src="https://img.shields.io/badge/%E4%BD%9C%E8%80%85-Gong_Yie-blue" alt="GitHub"></a></p>
+</div>
+
+<p>不再单纯发送枯燥的长文本帮助菜单，而是将所有已安装插件的指令自动读取、排版，并渲染成一张精美的<strong>图片</strong>发送给用户。支持自定义背景、字体、分页显示。</p>
+<hr>
+<h2 id="✨-核心特性"><a href="#✨-核心特性" class="headerlink" title="✨ 核心特性"></a>✨ 核心特性</h2><ul>
+<li><strong>可视化渲染</strong>：将指令列表生成为图片，阅读体验更佳。</li>
+<li><strong>智能分页</strong>：根据背景图片的高度和指令数量，自动计算每页显示的条目数。</li>
+<li><strong>高度自定义</strong>：<ul>
+<li>支持自定义<strong>背景图片</strong></li>
+<li>支持自定义<strong>字体文件</strong>（打造个性化风格）。</li>
+<li>支持自定义<strong>主标题</strong>和<strong>副标题</strong>。</li>
+<li>支持自定义<strong>字体颜色</strong>和<strong>遮罩透明度</strong>。</li>
+</ul>
+</li>
+<li><strong>系统指令管理</strong>：一键隐藏&#x2F;显示 AstrBot 自带的系统指令</li>
+</ul>
+<hr>
+<h2 id="📥-安装方法"><a href="#📥-安装方法" class="headerlink" title="📥 安装方法"></a>📥 安装方法</h2><h3 id="手动安装"><a href="#手动安装" class="headerlink" title="手动安装"></a>手动安装</h3><ol>
+<li><p>进入 AstrBot 的插件目录：</p>
+ <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> data/plugins</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>克隆本仓库（或将插件文件夹上传至此目录）：</p>
+ <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> [https://github.com/Gong-Yie/astrbot_plugin_gyhelp.git](https://github.com/Gong-Yie/astrbot_plugin_gyhelp.git)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>安装依赖库（通常 AstrBot 环境已包含 PIL，若无请安装）：</p>
+ <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install Pillow</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>重启 AstrBot</strong>。</p>
+</li>
+</ol>
+<hr>
+<h2 id="📂-目录结构与资源放置"><a href="#📂-目录结构与资源放置" class="headerlink" title="📂 目录结构与资源放置"></a>📂 目录结构与资源放置</h2><p>插件启动后，会自动在 AstrBot 根目录的 <code>data</code> 文件夹下生成以下结构。<strong>请务必将您的自定义资源放入对应文件夹中</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">AstrBot根目录/</span><br><span class="line">├── data/</span><br><span class="line">│   └── astrbot_plugin_gyhelp/       &lt;-- 插件数据主目录</span><br><span class="line">│       ├── background/              &lt;-- 【在此放入背景图片】(.jpg, .png)</span><br><span class="line">│       ├── font/                    &lt;-- 【在此放入字体文件】(.ttf, .ttc)</span><br><span class="line">│       ├── cache/                   &lt;-- 存放生成的帮助图缓存（可定期清理）</span><br><span class="line">│       └── config.json              &lt;-- 自动生成的配置文件（建议通过WebUI修改）</span><br></pre></td></tr></table></figure>
+
+<h2 id="⚙️-配置说明-WebUI"><a href="#⚙️-配置说明-WebUI" class="headerlink" title="⚙️ 配置说明 (WebUI)"></a>⚙️ 配置说明 (WebUI)</h2><p>请在 AstrBot 管理面板 -&gt; <strong>插件</strong> -&gt; <strong>astrbot_plugin_gyhelp</strong> -&gt; <strong>配置</strong> 中进行设置。</p>
+<table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">类型</th>
+<th align="left">默认值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>主标题文字</strong></td>
+<td align="left">String</td>
+<td align="left">AstrBot 指令菜单</td>
+<td align="left">图片最上方显示的大标题。</td>
+</tr>
+<tr>
+<td align="left"><strong>副标题文字</strong></td>
+<td align="left">String</td>
+<td align="left">(空)</td>
+<td align="left">显示在标题下方的文字。留空则不占用空间。</td>
+</tr>
+<tr>
+<td align="left"><strong>显示系统指令</strong></td>
+<td align="left">Bool</td>
+<td align="left">False</td>
+<td align="left">是否显示 AstrBot 内置指令。默认关闭。</td>
+</tr>
+<tr>
+<td align="left"><strong>背景图片文件名</strong></td>
+<td align="left">String</td>
+<td align="left">(空)</td>
+<td align="left"><strong>重点</strong>：填写 <code>data/astrbot_plugin_gyhelp/background/</code> 下的文件名（包含后缀），例如 <code>bg.jpg</code>。留空则使用纯白背景。</td>
+</tr>
+<tr>
+<td align="left"><strong>强制拉伸背景</strong></td>
+<td align="left">Bool</td>
+<td align="left">False</td>
+<td align="left">开启后，图片将被强制拉伸至 1000x1400。关闭则使用图片原始尺寸作为画布。</td>
+</tr>
+<tr>
+<td align="left"><strong>遮罩透明度</strong></td>
+<td align="left">Int</td>
+<td align="left">230</td>
+<td align="left">范围 0-255。0为全透，255为纯白。用于在花哨背景上增加一层半透明蒙版，确保文字清晰可见。</td>
+</tr>
+<tr>
+<td align="left"><strong>字体文件名</strong></td>
+<td align="left">String</td>
+<td align="left">(空)</td>
+<td align="left"><strong>重点</strong>：填写 <code>data/astrbot_plugin_gyhelp/font/</code> 下的文件名，例如 <code>myfont.ttf</code>。留空则尝试使用系统字体。</td>
+</tr>
+<tr>
+<td align="left"><strong>字体颜色</strong></td>
+<td align="left">String</td>
+<td align="left">#333333</td>
+<td align="left">主标题和正文的颜色（Hex 格式）。</td>
+</tr>
+<tr>
+<td align="left"><strong>排除插件名</strong></td>
+<td align="left">List</td>
+<td align="left">[]</td>
+<td align="left">在此列表中填入的插件名（如 <code>astrbot_plugin_test</code>），其指令将不会显示。</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="🎮-指令使用"><a href="#🎮-指令使用" class="headerlink" title="🎮 指令使用"></a>🎮 指令使用</h2><h3 id="1-查看帮助"><a href="#1-查看帮助" class="headerlink" title="1. 查看帮助"></a>1. 查看帮助</h3><ul>
+<li><strong>指令</strong>：<code>/help</code></li>
+<li><strong>作用</strong>：发送帮助菜单的第一页。</li>
+<li><strong>翻页</strong>：<code>/help 2</code></li>
+<li><strong>作用</strong>：查看第二页（如果有），以此类推。</li>
+</ul>
+<h3 id="2-快速切换模式"><a href="#2-快速切换模式" class="headerlink" title="2. 快速切换模式"></a>2. 快速切换模式</h3><ul>
+<li><strong>指令</strong>：<code>/gyhelp_switch</code></li>
+<li><strong>作用</strong>：快速开启或关闭“显示系统指令”功能（无需进入 WebUI）。</li>
+</ul>
+<hr>
+<h2 id="⚠️-注意事项与常见问题-FAQ"><a href="#⚠️-注意事项与常见问题-FAQ" class="headerlink" title="⚠️ 注意事项与常见问题 (FAQ)"></a>⚠️ 注意事项与常见问题 (FAQ)</h2><h3 id="Q1-与内置的help指令冲突？"><a href="#Q1-与内置的help指令冲突？" class="headerlink" title="Q1: 与内置的help指令冲突？"></a>Q1: 与内置的<code>help</code>指令冲突？</h3><p>我不太喜欢astrbot内置的help指令，感觉又臭又长，所以禁用了astrbot自带的系统指令。</p>
+<ul>
+<li><strong>解决</strong>：<br>  禁用astrbot自带的系统指令。<br>  或者修改astrbot_plugin_gyhelp的help指令名称</li>
+</ul>
+<h3 id="Q2-背景图片或字体不生效？"><a href="#Q2-背景图片或字体不生效？" class="headerlink" title="Q2: 背景图片或字体不生效？"></a>Q2: 背景图片或字体不生效？</h3><ul>
+<li><strong>解决</strong>：<ol>
+<li>确保文件已放入 <code>data/astrbot_plugin_gyhelp/background/</code> 或 <code>font/</code> 目录。</li>
+<li>确保 WebUI 配置中填写的文件名（包含后缀，如 <code>.jpg</code>）与实际文件名完全一致。</li>
+<li>修改配置后，建议重新发送一次指令。</li>
+</ol>
+</li>
+</ul>
+<h3 id="Q3-图片里的文字被背景挡住了，看不清？"><a href="#Q3-图片里的文字被背景挡住了，看不清？" class="headerlink" title="Q3: 图片里的文字被背景挡住了，看不清？"></a>Q3: 图片里的文字被背景挡住了，看不清？</h3><ul>
+<li><strong>解决</strong>：请在配置中调高 <code>overlay_opacity</code> (遮罩透明度) 的值（例如设为 240 或 250），或者更换一张颜色较浅的背景图。</li>
+</ul>
+<h3 id="Q4-如何修改图片生成的尺寸？"><a href="#Q4-如何修改图片生成的尺寸？" class="headerlink" title="Q4: 如何修改图片生成的尺寸？"></a>Q4: 如何修改图片生成的尺寸？</h3><ul>
+<li><strong>解决</strong>：图片的尺寸由<strong>背景图片</strong>决定。<ul>
+<li>如果您希望图片大一点，请找一张高分辨率的背景图，并关闭“强制拉伸”。</li>
+<li>如果您开启“强制拉伸”，图片将固定为 1000x1400 像素。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="📝-免责声明"><a href="#📝-免责声明" class="headerlink" title="📝 免责声明"></a>📝 免责声明</h2><ul>
+<li><p>使用目的：本插件仅供学习交流，使用者不得用于非法或侵权行为，否则自行承担全部责任。</p>
+</li>
+<li><p>功能限制：本插件仅通过 onebot 协议获取公开信息，作者不对数据的准确性、完整性负责。</p>
+</li>
+<li><p>禁止非法修改：严禁私自魔改本插件（如接入社工库等违规操作），违者自行承担法律责任。</p>
+</li>
+<li><p>风险自担：使用者应自行评估使用风险，作者不对使用过程中产生的任何损失或风险承担责任。</p>
+</li>
+<li><p>法律适用：本声明适用中华人民共和国法律，争议由作者所在地法院管辖。</p>
+</li>
+<li><p>声明解释权：作者保留对本声明的最终解释权，并有权随时修改。</p>
+</li>
+</ul>
+
+    </div>
+
+    <nav class="post-nav" aria-label="上下篇导航">
+      <div class="post-nav-slot">
+        
+          <a class="post-nav-card is-prev" href="/2026/03/06/BlindWaterMark-GUI/">
+            <span class="post-nav-dir mono-meta">&larr; PREVIOUS</span>
+            <span class="post-nav-title">BlindWaterMark-GUI</span>
+            <span class="post-nav-date mono-meta">2026-03-06</span>
+          </a>
+        
+      </div>
+
+      <div class="post-nav-slot">
+        
+          <a class="post-nav-card is-next" href="/2026/02/15/%E6%90%AD%E5%BB%BA%E4%BA%86404NFD%E6%88%98%E9%98%9F%E5%AE%98%E7%BD%91/">
+            <span class="post-nav-dir mono-meta">NEXT &rarr;</span>
+            <span class="post-nav-title">搭建了404NFD战队官网</span>
+            <span class="post-nav-date mono-meta">2026-02-15</span>
+          </a>
+        
+      </div>
+    </nav>
+  </article>
+
+  
+    <aside class="post-toc-aside" id="post-toc-aside" aria-label="文章目录" hidden>
+      <div class="toc-sticky">
+        <div class="toc-header">
+          <span class="toc-title mono-meta">CONTENTS</span>
+          <span class="toc-percent mono-meta" id="toc-percent">0%</span>
+        </div>
+        <nav class="toc-nav" id="toc-nav"></nav>
+      </div>
+    </aside>
+
+    <button
+      type="button"
+      class="toc-fab mono-meta"
+      id="toc-fab"
+      aria-label="打开文章目录"
+      aria-expanded="false"
+      hidden
+    >
+      <span>TOC</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 4h12M2 8h8M2 12h10"/>
+      </svg>
+    </button>
+
+    <div class="toc-drawer-backdrop" id="toc-drawer-backdrop" hidden></div>
+    <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="文章目录" hidden>
+      <div class="toc-drawer-head">
+        <span class="mono-meta">CONTENTS</span>
+        <button type="button" class="toc-drawer-close mono-meta" id="toc-drawer-close" aria-label="关闭目录">&times;</button>
+      </div>
+      <nav class="toc-nav" id="toc-drawer-nav"></nav>
+    </div>
+  
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="mono-meta">&copy; 2026 Gong-Yie</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span class="mono-meta">Built with Hexo · GYTheme</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link mono-meta" href="/archives/">ARCHIVES</a>
+      <button type="button" class="footer-link mono-meta back-to-top" id="back-to-top" aria-label="回到顶部">TOP &uarr;</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

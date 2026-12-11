@@ -1,169 +1,165 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  
-  <title>工一阵</title>
-  
-  <link rel="icon" href="/img/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>标签: #404NFD · 工一阵的blog</title>
+<link rel="icon" href="/img/favicon.ico">
+
+  <meta name="description" content="Welcome!">
+
+
+<script>
+  (function () {
     try {
-      document.documentElement.setAttribute('data-theme', localStorage.getItem('minimal_color_mode') === 'dark' ? 'dark' : 'light');
-    } catch (error) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  </script>
+      var saved = localStorage.getItem('gy-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-page">
   
-<link rel="stylesheet" href="/css/base.css">
 
-  
-<link rel="stylesheet" href="/css/concept.css">
+  <div class="site-shell">
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="工一阵的blog 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M5 12.5L8.2 5.5L10.4 10.2L13 6.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="6.5" r="1.2" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span class="brand-name">工一阵的blog</span>
+    </a>
 
-</head>
-<body>
-  
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list">
+        
+          <li>
+            <a class="nav-link " href="/">
+              索引
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/archives/">
+              归档
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/link/">
+              友链
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/about/">
+              关于
+            </a>
+          </li>
+        
+      </ul>
 
-
-  <div class="page-background" aria-hidden="true" data-page-background></div>
-  <script type="application/json" id="background-switcher-data">{"images":["/background/banner.webp","/background/%E5%A4%A9%E4%BE%9Dp1.webp","/background/%E5%A4%A9%E4%BE%9Dp2.webp","/background/%E5%A4%A9%E4%BE%9Dp3.webp"],"storageKey":"minimal_background_index"}</script>
-
-
-  <div class="concept-scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-  
-
-<header class="concept-header" data-site-header>
-  <a class="concept-brand" href="/" aria-label="返回主页">
-    <span class="concept-brand-mark">GY</span>
-    <span>工一阵</span>
-  </a>
-
-  <button class="concept-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>菜单</button>
-
-  <nav class="site-nav concept-nav" id="site-navigation" aria-label="主导航" data-site-menu>
-    <ul class="site-nav-list concept-nav-list">
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/">主页</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/search/">搜索</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/archives/">归档</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/categories/">分类</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/tags/">标签</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/link/">友情链接</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/about/">关于我</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <button class="site-nav-link site-nav-button concept-nav-link" type="button" data-next-stop data-fallback-path="/link/">下一站</button>
-          
-        </li>
-      
-    </ul>
-  </nav>
-
-  <div class="concept-header-actions">
-    
-      <button class="concept-background-toggle" type="button" data-background-switcher-button aria-label="切换背景" aria-pressed="false">背景</button>
-    
-    <div class="concept-mode-switch" role="group" aria-label="颜色模式">
-      <button type="button" data-theme-option="light" aria-pressed="true">日</button>
-      <button type="button" data-theme-option="dark" aria-pressed="false">夜</button>
-    </div>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切换浅色/深色模式"
+        title="切换明暗主题"
+      >
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </nav>
   </div>
 </header>
 
-<script type="application/json" id="friend-links-data">[{"name":"工一阵","url":"https://gong-yie.github.io/"},{"name":"Autyui","url":"https://autyui.github.io/"},{"name":"joke","url":"https://simple9656.github.io/"},{"name":"F145H","url":"https://github.com/F145H-F145H/Blog/tree/main"},{"name":"jayq1","url":"https://blog.csdn.net/jayq1?type=lately"},{"name":"Florance","url":"https://www.florance.eu.org/"},{"name":"Florance","url":"https://www.florance.eu.org/"},{"name":"工一阵","url":"https://gong-yie.github.io/"}]</script>
 
-  <main id="app">
+    <main class="site-main" id="main-content">
+      
 
-<section class="listing-page">
-  <header class="listing-header">
-    <h1 class="listing-title">标签</h1>
+<section class="archive-container">
+  <header class="archive-header">
+    <div class="archive-eyebrow mono-meta">TAG</div>
+    <div class="archive-title-row">
+      <h1 class="archive-title">#404NFD</h1>
+      <span class="archive-count mono-meta">1 ENTRIES</span>
+    </div>
+
+    
   </header>
 
-  
-    <ol class="listing-list">
-      
-        <li class="listing-item">
-          <time class="listing-date" datetime="2026-02-15">2026-02-15</time>
-          <a class="listing-link" href="/posts/eabc6dd/">搭建了404NFD战队官网</a>
-        </li>
-      
-    </ol>
-  
-</section>
-</main>
-  <footer class="concept-footer">
-  <div class="concept-footer-top">
-    <p>继续往前。</p>
-    <a href="/archives/">打开全部归档 <span aria-hidden="true">&#8599;</span></a>
+  <div class="archive-timeline">
+    
+      <div class="year-section">
+        <div class="year-heading mono-meta">
+          <a href="/archives/2026/">2026</a>
+          <span class="year-count">1</span>
+        </div>
+        <ul class="year-list">
+          
+            <li class="archive-item">
+              <time class="archive-date mono-meta" datetime="2026-02-15T12:31:09.000Z">
+                02-15
+              </time>
+              <a class="archive-link" href="/2026/02/15/%E6%90%AD%E5%BB%BA%E4%BA%86404NFD%E6%88%98%E9%98%9F%E5%AE%98%E7%BD%91/">搭建了404NFD战队官网</a>
+              <span class="archive-meta mono-meta">
+                
+                <span>1m</span>
+              </span>
+            </li>
+          
+        </ul>
+      </div>
+    
   </div>
-  <div class="concept-footer-bottom">
-    <span>GONG-YIE</span>
-    <span>CODE / CTF / AGENT / MUSIC</span>
-    <div class="concept-footer-year">
-      <span class="concept-footer-hint">有些年份，值得多点几次。</span>
-      <button type="button" data-easter-egg data-target="/gugu/" aria-label="年份">2026</button>
+
+  
+
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="mono-meta">&copy; 2026 Gong-Yie</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span class="mono-meta">Built with Hexo · GYTheme</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link mono-meta" href="/archives/">ARCHIVES</a>
+      <button type="button" class="footer-link mono-meta back-to-top" id="back-to-top" aria-label="回到顶部">TOP &uarr;</button>
     </div>
   </div>
 </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  
-<script src="/js/nav.js"></script>
+  </div>
 
-  
-<script src="/js/search.js"></script>
-
-  
-<script src="/js/copy-code.js"></script>
-
-  
-<script src="/js/background-switcher.js"></script>
-
-  
-<script src="/js/theme-mode.js"></script>
-
-  
-<script src="/js/home.js"></script>
-
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

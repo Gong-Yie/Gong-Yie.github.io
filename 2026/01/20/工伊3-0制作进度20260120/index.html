@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>工伊3.0制作进度20260120 · 工一阵的blog</title>
+<link rel="icon" href="/img/favicon.ico">
+
+  <meta name="description" content="Welcome!">
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gy-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-post">
+  
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  
+
+  <div class="site-shell">
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="工一阵的blog 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M5 12.5L8.2 5.5L10.4 10.2L13 6.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="6.5" r="1.2" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span class="brand-name">工一阵的blog</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list">
+        
+          <li>
+            <a class="nav-link " href="/">
+              索引
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/archives/">
+              归档
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/link/">
+              友链
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/about/">
+              关于
+            </a>
+          </li>
+        
+      </ul>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切换浅色/深色模式"
+        title="切换明暗主题"
+      >
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+
+    <main class="site-main" id="main-content">
+      
+
+<div class="post-layout" id="post-layout">
+  <article class="post-article">
+    <div class="post-topbar">
+      <a class="back-link mono-meta" href="/">&larr; INDEX</a>
+      
+        <div class="post-breadcrumbs mono-meta">
+          
+            
+            <a href="/categories/GYBot%E5%88%B6%E4%BD%9C%E8%AE%A1%E5%88%92/">GYBot制作计划</a>
+          
+        </div>
+      
+    </div>
+
+    <header class="post-header">
+      <h1 class="post-title">工伊3.0制作进度20260120</h1>
+
+      <div class="post-meta-bar mono-meta">
+        <time datetime="2026-01-20T08:39:18.000Z">
+          PUBLISHED 2026-01-20
+        </time>
+        
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <time datetime="2026-02-14T05:32:55.175Z">
+            UPDATED 2026-02-14
+          </time>
+        
+        
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>56 WORDS</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>1 MIN READ</span>
+        
+      </div>
+
+      
+        <div class="post-tags">
+          
+            <a class="tag-chip mono-meta" href="/tags/Bot/">#Bot</a>
+          
+        </div>
+      
+    </header>
+
+    <div class="prose post-content" id="post-content">
+      <p>目前正在学习LangChain 1.0,搭建了一个勉强能用的智能体？<br>至少新建了一个文件夹<br>后面打算先把nonebot的一些插件整合进去<br>真的没有在咕咕咕😵‍💫</p>
+
+    </div>
+
+    <nav class="post-nav" aria-label="上下篇导航">
+      <div class="post-nav-slot">
+        
+          <a class="post-nav-card is-prev" href="/2026/01/20/butterfly%E9%BC%A0%E6%A0%87%E6%B0%B4%E6%B3%A2%E6%A0%B7%E5%BC%8F/">
+            <span class="post-nav-dir mono-meta">&larr; PREVIOUS</span>
+            <span class="post-nav-title">butterfly鼠标水波样式</span>
+            <span class="post-nav-date mono-meta">2026-01-20</span>
+          </a>
+        
+      </div>
+
+      <div class="post-nav-slot">
+        
+          <a class="post-nav-card is-next" href="/2026/01/11/%E4%BD%BF%E7%94%A8NapCat-Nonebot%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%B1%9E%E4%BA%8E%E8%87%AA%E5%B7%B1%E7%9A%84QQbot/">
+            <span class="post-nav-dir mono-meta">NEXT &rarr;</span>
+            <span class="post-nav-title">使用NapCat+Nonebot创建一个属于自己的QQbot</span>
+            <span class="post-nav-date mono-meta">2026-01-11</span>
+          </a>
+        
+      </div>
+    </nav>
+  </article>
+
+  
+    <aside class="post-toc-aside" id="post-toc-aside" aria-label="文章目录" hidden>
+      <div class="toc-sticky">
+        <div class="toc-header">
+          <span class="toc-title mono-meta">CONTENTS</span>
+          <span class="toc-percent mono-meta" id="toc-percent">0%</span>
+        </div>
+        <nav class="toc-nav" id="toc-nav"></nav>
+      </div>
+    </aside>
+
+    <button
+      type="button"
+      class="toc-fab mono-meta"
+      id="toc-fab"
+      aria-label="打开文章目录"
+      aria-expanded="false"
+      hidden
+    >
+      <span>TOC</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 4h12M2 8h8M2 12h10"/>
+      </svg>
+    </button>
+
+    <div class="toc-drawer-backdrop" id="toc-drawer-backdrop" hidden></div>
+    <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="文章目录" hidden>
+      <div class="toc-drawer-head">
+        <span class="mono-meta">CONTENTS</span>
+        <button type="button" class="toc-drawer-close mono-meta" id="toc-drawer-close" aria-label="关闭目录">&times;</button>
+      </div>
+      <nav class="toc-nav" id="toc-drawer-nav"></nav>
+    </div>
+  
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="mono-meta">&copy; 2026 Gong-Yie</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span class="mono-meta">Built with Hexo · GYTheme</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link mono-meta" href="/archives/">ARCHIVES</a>
+      <button type="button" class="footer-link mono-meta back-to-top" id="back-to-top" aria-label="回到顶部">TOP &uarr;</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

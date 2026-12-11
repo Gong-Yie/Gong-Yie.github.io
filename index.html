@@ -1,392 +1,454 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  
-  <title>工一阵</title>
-  
-  <link rel="icon" href="/img/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>工一阵的blog</title>
+<link rel="icon" href="/img/favicon.ico">
+
+  <meta name="description" content="Welcome!">
+
+
+<script>
+  (function () {
     try {
-      document.documentElement.setAttribute('data-theme', localStorage.getItem('minimal_color_mode') === 'dark' ? 'dark' : 'light');
-    } catch (error) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  </script>
+      var saved = localStorage.getItem('gy-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-home">
   
-<link rel="stylesheet" href="/css/base.css">
 
-  
-<link rel="stylesheet" href="/css/concept.css">
+  <div class="site-shell">
+    <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="工一阵的blog 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M5 12.5L8.2 5.5L10.4 10.2L13 6.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="6.5" r="1.2" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span class="brand-name">工一阵的blog</span>
+    </a>
 
-</head>
-<body>
-  
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list">
+        
+          <li>
+            <a class="nav-link is-active" href="/">
+              索引
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/archives/">
+              归档
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/link/">
+              友链
+            </a>
+          </li>
+        
+          <li>
+            <a class="nav-link " href="/about/">
+              关于
+            </a>
+          </li>
+        
+      </ul>
 
-
-  <div class="page-background" aria-hidden="true" data-page-background></div>
-  <script type="application/json" id="background-switcher-data">{"images":["/background/banner.webp","/background/%E5%A4%A9%E4%BE%9Dp1.webp","/background/%E5%A4%A9%E4%BE%9Dp2.webp","/background/%E5%A4%A9%E4%BE%9Dp3.webp"],"storageKey":"minimal_background_index"}</script>
-
-
-  <div class="concept-scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-  
-
-<header class="concept-header" data-site-header>
-  <a class="concept-brand" href="/" aria-label="返回主页">
-    <span class="concept-brand-mark">GY</span>
-    <span>工一阵</span>
-  </a>
-
-  <button class="concept-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>菜单</button>
-
-  <nav class="site-nav concept-nav" id="site-navigation" aria-label="主导航" data-site-menu>
-    <ul class="site-nav-list concept-nav-list">
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/">主页</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/search/">搜索</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/archives/">归档</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/categories/">分类</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/tags/">标签</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/link/">友情链接</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <a class="site-nav-link concept-nav-link" href="/about/">关于我</a>
-          
-        </li>
-      
-        <li class="site-nav-item concept-nav-item">
-          
-            <button class="site-nav-link site-nav-button concept-nav-link" type="button" data-next-stop data-fallback-path="/link/">下一站</button>
-          
-        </li>
-      
-    </ul>
-  </nav>
-
-  <div class="concept-header-actions">
-    
-      <button class="concept-background-toggle" type="button" data-background-switcher-button aria-label="切换背景" aria-pressed="false">背景</button>
-    
-    <div class="concept-mode-switch" role="group" aria-label="颜色模式">
-      <button type="button" data-theme-option="light" aria-pressed="true">日</button>
-      <button type="button" data-theme-option="dark" aria-pressed="false">夜</button>
-    </div>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切换浅色/深色模式"
+        title="切换明暗主题"
+      >
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </nav>
   </div>
 </header>
 
-<script type="application/json" id="friend-links-data">[{"name":"工一阵","url":"https://gong-yie.github.io/"},{"name":"Autyui","url":"https://autyui.github.io/"},{"name":"joke","url":"https://simple9656.github.io/"},{"name":"F145H","url":"https://github.com/F145H-F145H/Blog/tree/main"},{"name":"jayq1","url":"https://blog.csdn.net/jayq1?type=lately"},{"name":"Florance","url":"https://www.florance.eu.org/"},{"name":"Florance","url":"https://www.florance.eu.org/"},{"name":"工一阵","url":"https://gong-yie.github.io/"}]</script>
 
-  <main id="app">
+    <main class="site-main" id="main-content">
+      
 
-<div class="concept-home">
-  <section class="concept-hero" aria-labelledby="concept-hero-title">
-    <div class="concept-hero-content">
-      <div class="concept-hero-topline">
-        <p>GONG-YIE / PERSONAL ARCHIVE</p>
-        <p>CODE  / AGENT</p>
+<section class="hero-band">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow mono-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>RESEARCH &amp; STUDY LOG</span>
       </div>
-      <h1 id="concept-hero-title">工一阵</h1>
-      <div class="concept-hero-bottom">
-        <p>写代码、做题、折腾一些有用或没用的东西。</p>
-        
-          <a class="concept-latest-link" href="/posts/14725/">
-            <span>最新文章</span>
-            <strong>制作了一个Agent学习笔记</strong>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-        
+      <h1 class="hero-title">工一阵的blog</h1>
+      <p class="hero-tagline">
+        简单随笔与学习笔记
+      </p>
+      <div class="hero-stats mono-meta">
+        <span>19 POSTS</span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span>3 TOPICS</span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span>UPDATED 2026-09-07</span>
       </div>
     </div>
-  </section>
 
-  
-    <div class="concept-marquee" aria-hidden="true">
-      <div class="concept-marquee-track">
-        
-          <div class="concept-marquee-set">
-            
-              <span>AGENT MEMORY</span><i></i>
-            
-              <span>WEB SECURITY</span><i></i>
-            
-              <span>CTF NOTES？</span><i></i>
-            
-              <span>VOCALOID</span><i></i>
-            
-              <span>LONG-TERM PROJECTS</span><i></i>
-            
-          </div>
-        
-          <div class="concept-marquee-set">
-            
-              <span>AGENT MEMORY</span><i></i>
-            
-              <span>WEB SECURITY</span><i></i>
-            
-              <span>CTF NOTES？</span><i></i>
-            
-              <span>VOCALOID</span><i></i>
-            
-              <span>LONG-TERM PROJECTS</span><i></i>
-            
-          </div>
-        
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-canvas-frame">
+        <span class="tick tick-tl">+</span>
+        <span class="tick tick-tr">+</span>
+        <span class="tick tick-bl">+</span>
+        <span class="tick tick-br">+</span>
+        <canvas id="phase-canvas" class="phase-canvas"></canvas>
+      </div>
+      <div class="hero-visual-bar mono-meta">
+        <span>FIG 01 · DAMPED PHASE PORTRAIT</span>
+        <span id="phase-coords">x: 0.00, v: 0.00</span>
       </div>
     </div>
-  
-
-  
-    <section class="concept-writing concept-shell" aria-labelledby="concept-writing-title">
-      <header class="concept-section-heading">
-        <p>RECENT WRITING</p>
-        <h2 id="concept-writing-title">最近写的</h2>
-        <span>关于 Agent与长期项目。</span>
-      </header>
-
-      <div class="concept-article-grid" data-article-grid>
-        
-          
-          <a class="concept-article-card is-active" href="/posts/14725/" data-article-card>
-            
-              <img src="/background/%E5%A4%A9%E4%BE%9Dp1.webp" alt="制作了一个Agent学习笔记" loading="lazy" decoding="async" width="5079" height="2953">
-            
-            <span class="concept-article-index">01</span>
-            <div class="concept-article-copy">
-              <time datetime="2026-09-07">2026.09.07</time>
-              <h3>制作了一个Agent学习笔记</h3>
-              <p>最近做了一个Agent学习笔记，自己搜了一堆资料，然后让AI整理了一下，仓库在这https://github.com/Gong-Yie/Agen...</p>
-            </div>
-          </a>
-        
-          
-          <a class="concept-article-card" href="/posts/37285/" data-article-card>
-            
-              <img src="/background/%E5%A4%A9%E4%BE%9Dp2.webp" alt="Cairn入口" loading="lazy" decoding="async" width="5079" height="2953">
-            
-            <span class="concept-article-index">02</span>
-            <div class="concept-article-copy">
-              <time datetime="2026-07-11">2026.07.11</time>
-              <h3>Cairn入口</h3>
-              <p>projects.py首先来看cairn\src\cairn\server\routers\projects.py首先开头注册了一个POST &amp;...</p>
-            </div>
-          </a>
-        
-          
-          <a class="concept-article-card" href="/posts/13211/" data-article-card>
-            
-              <img src="/background/%E5%A4%A9%E4%BE%9Dp3.webp" alt="Agent记忆" loading="lazy" decoding="async" width="5079" height="2953">
-            
-            <span class="concept-article-index">03</span>
-            <div class="concept-article-copy">
-              <time datetime="2026-07-06">2026.07.06</time>
-              <h3>Agent记忆</h3>
-              <p>最近在研究Agent，也是我一直以来的一个疑惑 目前主流Agent的设计都是将大模型拟人，去给大模型手脚，去以人的工作思路去工作。这确实一个值得...</p>
-            </div>
-          </a>
-        
-      </div>
-    </section>
-  
-
-  <section class="concept-manifesto" aria-label="博客宣言">
-    <p class="concept-manifesto-title">
-      咕咕？
-      
-        <span class="concept-inline-image concept-reveal-image"><img src="/background/%E5%A4%A9%E4%BE%9Dp1.webp" alt="" loading="lazy" decoding="async" width="5079" height="2953"></span>
-      
-      咕咕咕！
-    </p>
-    <p class="concept-manifesto-copy">下次见面，记得带点面包屑，算是给鸽子的补偿吧。</p>
-  </section>
-
-  
-    <section class="concept-projects" aria-labelledby="concept-projects-title">
-      <div class="concept-projects-stage">
-        <header class="concept-projects-intro">
-          <p>ONGOING PROJECTS</p>
-          <h2 id="concept-projects-title">正在构建</h2>
-        </header>
-
-        <div class="concept-project-stack" data-project-stack>
-          
-            <article class="concept-project-card">
-              <div class="concept-project-visual concept-reveal-image">
-                <img src="/background/%E5%A4%A9%E4%BE%9Dp2.webp" alt="钦原" loading="lazy" decoding="async" width="5079" height="2953">
-              </div>
-              <div class="concept-project-content">
-                <div>
-                  <span>AGENT / SECURITY</span>
-                  <h3>钦原</h3>
-                </div>
-                <p>完全自动化的Agent。</p>
-                <div class="concept-project-bottom">
-                  <div class="concept-project-meter" aria-label="钦原进度 30%">
-                    <span style="width: 30%"></span>
-                    <b>30%</b>
-                  </div>
-                  
-                    <a href="/posts/92026/" aria-label="查看钦原">&#8599;</a>
-                  
-                </div>
-              </div>
-            </article>
-          
-            <article class="concept-project-card">
-              <div class="concept-project-visual concept-reveal-image">
-                <img src="/background/banner.webp" alt="GYBot" loading="lazy" decoding="async" width="2894" height="1470">
-              </div>
-              <div class="concept-project-content">
-                <div>
-                  <span>MEMORY / CONVERSATION</span>
-                  <h3>GYBot</h3>
-                </div>
-                <p>关于艾宾浩斯与长记忆的契合。</p>
-                <div class="concept-project-bottom">
-                  <div class="concept-project-meter" aria-label="GYBot进度 64%">
-                    <span style="width: 64%"></span>
-                    <b>维护中</b>
-                  </div>
-                  
-                    <a href="/categories/GYBot%E5%88%B6%E4%BD%9C%E8%AE%A1%E5%88%92/" aria-label="查看GYBot">&#8599;</a>
-                  
-                </div>
-              </div>
-            </article>
-          
-            <article class="concept-project-card">
-              <div class="concept-project-visual concept-reveal-image">
-                <img src="/background/%E5%A4%A9%E4%BE%9Dp1.webp" alt="博客重构" loading="lazy" decoding="async" width="5079" height="2953">
-              </div>
-              <div class="concept-project-content">
-                <div>
-                  <span>WRITING / WEB</span>
-                  <h3>博客重构</h3>
-                </div>
-                <p>减少装饰，保留性格，让阅读本身成为页面的重心。</p>
-                <div class="concept-project-bottom">
-                  <div class="concept-project-meter" aria-label="博客重构进度 82%">
-                    <span style="width: 82%"></span>
-                    <b>持续中</b>
-                  </div>
-                  
-                    <a href="/archives/" aria-label="查看博客重构">&#8599;</a>
-                  
-                </div>
-              </div>
-            </article>
-          
-        </div>
-      </div>
-    </section>
-  
-
-  
-    <section class="concept-notes concept-shell" aria-labelledby="concept-notes-title" data-carousel>
-      <header class="concept-notes-heading">
-        <p>CURRENT NOTES</p>
-        <h2 id="concept-notes-title">最近在想</h2>
-      </header>
-
-      <div class="concept-notes-carousel">
-        <div class="concept-notes-track">
-          
-            <article class="concept-note-slide is-current" data-slide>
-              <blockquote>“关于艾宾浩斯与长记忆的契合。”</blockquote>
-              <p>正在学：Agent Memory</p>
-            </article>
-          
-            <article class="concept-note-slide" data-slide hidden>
-              <blockquote>“简约而不简单。”</blockquote>
-              <p>正在做：博客重构</p>
-            </article>
-          
-            <article class="concept-note-slide" data-slide hidden>
-              <blockquote>“黑板架构到底怎么设计。”</blockquote>
-              <p>正在研究：Cairn</p>
-            </article>
-          
-        </div>
-        <div class="concept-carousel-controls">
-          <span><b data-slide-current>01</b> / 03</span>
-          <div>
-            <button type="button" aria-label="上一条" data-slide-prev>&#8592;</button>
-            <button type="button" aria-label="下一条" data-slide-next>&#8594;</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  
-</div>
-</main>
-  <footer class="concept-footer">
-  <div class="concept-footer-top">
-    <p>继续往前。</p>
-    <a href="/archives/">打开全部归档 <span aria-hidden="true">&#8599;</span></a>
   </div>
-  <div class="concept-footer-bottom">
-    <span>GONG-YIE</span>
-    <span>CODE / CTF / AGENT / MUSIC</span>
-    <div class="concept-footer-year">
-      <span class="concept-footer-hint">有些年份，值得多点几次。</span>
-      <button type="button" data-easter-egg data-target="/gugu/" aria-label="年份">2026</button>
+</section>
+
+<section class="feed-section">
+  <div class="feed-toolbar">
+    <span class="toolbar-label mono-meta">RECENT NOTES</span>
+    
+      <div class="topic-filters" aria-label="主题分类">
+        <a class="topic-pill is-active mono-meta" href="/">ALL</a>
+        
+          <a class="topic-pill mono-meta" href="/categories/GYBot%E5%88%B6%E4%BD%9C%E8%AE%A1%E5%88%92/">GYBot制作计划</a>
+        
+          <a class="topic-pill mono-meta" href="/categories/WP/">WP</a>
+        
+          <a class="topic-pill mono-meta" href="/categories/%E9%92%A6%E5%8E%9F/">钦原</a>
+        
+      </div>
+    
+  </div>
+
+  <div class="post-stream">
+    
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-09-06T16:41:56.000Z">
+              2026-09-07
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/09/07/%E5%88%B6%E4%BD%9C%E4%BA%86%E4%B8%80%E4%B8%AAAgent%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">制作了一个Agent学习笔记</a>
+            </h2>
+            
+              <p class="post-row-excerpt">最近做了一个Agent学习笔记，自己搜了一堆资料，然后让AI整理了一下，仓库在这 https://github.com/Gong-Yie/Agent-Learning 我为什么突然想着做这么个笔记？ 这个项目并不是我一时兴起，突然…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">5 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-07-11T04:49:01.000Z">
+              2026-07-11
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/07/11/Cairn%E5%85%A5%E5%8F%A3/">Cairn入口</a>
+            </h2>
+            
+              <p class="post-row-excerpt">projects.py 首先来看 cairn.py 首先开头注册了一个POST projects 接口。创建成功时返回201。 @router.post( /projects , response_model=ProjectDet…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">6 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-07-06T06:08:37.000Z">
+              2026-07-06
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/07/06/Agent%E8%AE%B0%E5%BF%86/">Agent记忆</a>
+            </h2>
+            
+              <p class="post-row-excerpt">最近在研究Agent，也是我一直以来的一个疑惑 目前主流Agent的设计都是将大模型拟人，去给大模型手脚，去以人的工作思路去工作。这确实一个值得探索的方向，就比如现在热门的具身机器人。但是我感觉不应该是这样，大模型的记忆能力，信息…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">1 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-07-05T12:48:38.000Z">
+              2026-07-05
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/07/05/Cairn%E4%BB%8B%E7%BB%8D%E5%AF%BC%E8%AF%BB/">Cairn介绍导读</a>
+            </h2>
+            
+              <p class="post-row-excerpt">这份导读不是逐字翻译英文 README，而是先建立一张“能看懂项目”的地图。 Cairn想解决什么问题？ Cairn是用来解决复杂的开阔空间的不能一步完成的问题，比如渗透测试、CTF、漏洞研究、数学证明、复杂调查、推理断案。它们有…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">3 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-07-05T12:44:55.000Z">
+              2026-07-05
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/07/05/Cairn%E6%9C%AF%E8%AF%AD%E8%A1%A8/">Cairn术语表</a>
+            </h2>
+            
+              <p class="post-row-excerpt">这份术语表用“先能理解”的方式解释，不追求教科书定义。gpt老师的说法是叫术语表,具体如下 英文 中文理解 在 Cairn 里是什么意思 Project 项目 任务 一次完整的问题求解过程，有起点和目标 Origin 起点 初始事…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">3 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-07-05T12:34:23.000Z">
+              2026-07-05
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/07/05/Cairn%E6%8B%86%E8%A7%A3%E5%AD%A6%E4%B9%A0/">Cairn拆解学习</a>
+            </h2>
+            
+              <p class="post-row-excerpt">项目上又卡住了，迟迟没有进展，于是想着来细细拆解学习一下 Cairn ，感谢 淚笑 老师的授权。感谢gpt老师的指导。 记录一下</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">1 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-07-02T18:21:18.000Z">
+              2026-07-03
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/%E9%9A%8F%E7%AC%94/">#随笔</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/07/03/20260703%E5%A4%9C/">20260703夜</a>
+            </h2>
+            
+              <p class="post-row-excerpt">很久没有像今天这样这么想写点什么，记录一下。 我不知道这篇文章能写多少，能写出什么东西来。得益于AI的进步吧，刚好在我高考结束那个时期，AI技术井喷式的爆发。原本我的语文就不是很好，高考之后也过了智力最顶峰的时候，现在更是依赖AI…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">2 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-06-06T15:19:22.000Z">
+              2026-06-06
+            </time>
+            
+              <a class="post-cat mono-meta" href="/categories/%E9%92%A6%E5%8E%9F/">钦原</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/06/06/%E9%92%A6%E5%8E%9F%E9%A1%B9%E7%9B%AE%E5%88%B6%E4%BD%9C%E8%BF%9B%E5%BA%A620260606/">钦原项目制作进度20260606</a>
+            </h2>
+            
+              <p class="post-row-excerpt">钦原是我们正在做的一个渗透Agent。取名灵感来自山海经，这个名字在我们团队的命名投票中获得一致好评。 钦原这个项目开始一段时间了，只不过我懒，最近突然想写点什么。 安全方面的大模型，智能体，已经有很多人在做了，或者已经做好了，类…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">1 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-06-05T09:30:20.000Z">
+              2026-06-05
+            </time>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/06/05/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%A0%B7%E5%BC%8F%E6%B5%8B%E8%AF%95/">自定义样式测试</a>
+            </h2>
+            
+              <p class="post-row-excerpt">这是一个自定义样式的测试帖 进度条: (87.3)</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">1 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+        <article class="post-row">
+          <div class="post-row-meta">
+            <time class="post-date mono-meta" datetime="2026-04-07T04:20:55.000Z">
+              2026-04-07
+            </time>
+            
+              <a class="post-cat mono-meta" href="/tags/Agent/">#Agent</a>
+            
+          </div>
+
+          <div class="post-row-body">
+            <h2 class="post-row-title">
+              <a class="post-row-link" href="/2026/04/07/WebWeave/">WebWeave</a>
+            </h2>
+            
+              <p class="post-row-excerpt">项目简介 WebWeave 是一个基于 LangChain 框架开发的智能网页生成代理，能够根据用户提供的需求和技术栈，自动生成完整的网页项目结构和代码。该代理具有以下核心功能： 读取用户提供的资源文件，分析技术栈 生成完整的项目…</p>
+            
+          </div>
+
+          <div class="post-row-tail mono-meta">
+            <span class="read-time">4 MIN</span>
+            <span class="row-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+        </article>
+      
+    
+  </div>
+
+  
+  <nav class="pagination mono-meta" aria-label="分页导航">
+    <div class="pagination-side">
+      
+        <span class="page-btn is-disabled">&larr; PREV</span>
+      
+    </div>
+
+    <div class="pagination-status">
+      PAGE 1 / 2
+    </div>
+
+    <div class="pagination-side is-right">
+      
+        <a class="page-btn" href="/page/2/">NEXT &rarr;</a>
+      
+    </div>
+  </nav>
+
+
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="mono-meta">&copy; 2026 Gong-Yie</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span class="mono-meta">Built with Hexo · GYTheme</span>
+    </div>
+    <div class="footer-right">
+      <a class="footer-link mono-meta" href="/archives/">ARCHIVES</a>
+      <button type="button" class="footer-link mono-meta back-to-top" id="back-to-top" aria-label="回到顶部">TOP &uarr;</button>
     </div>
   </div>
 </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  
-<script src="/js/nav.js"></script>
+  </div>
 
-  
-<script src="/js/search.js"></script>
-
-  
-<script src="/js/copy-code.js"></script>
-
-  
-<script src="/js/background-switcher.js"></script>
-
-  
-<script src="/js/theme-mode.js"></script>
-
-  
-<script src="/js/home.js"></script>
-
+  <script src="/js/main.js" defer></script>
 </body>
 </html>
